@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZGWEWM_CONF_SAIDA_SRV" xml:lang="pt" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <EntityType Name="Transporte" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Tknum"/>
+                </Key>
+                <Property Name="Tknum" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Placa" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Mensagem" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="RemessaSet" Relationship="ZGWEWM_CONF_SAIDA_SRV.to_transpRem" FromRole="FromRole_to_transpRem" ToRole="ToRole_to_transpRem"/>
+            </EntityType>
+            <EntityType Name="Remessa" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Tknum"/>
+                    <PropertyRef Name="Vbeln"/>
+                </Key>
+                <Property Name="Tknum" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Vbeln" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Status" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="QtdLida" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="QtdEsperada" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="ConferenciaHU" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Tknum"/>
+                    <PropertyRef Name="Vbeln"/>
+                    <PropertyRef Name="Huident"/>
+                </Key>
+                <Property Name="Tknum" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Vbeln" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Huident" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Mensagem" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="Retorno" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Tipo"/>
+                </Key>
+                <Property Name="Tipo" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Mensagem" Type="Edm.String" Nullable="false" sap:unicode="false" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="to_transpRem" sap:content-version="1">
+                <End Type="ZGWEWM_CONF_SAIDA_SRV.Transporte" Multiplicity="1" Role="FromRole_to_transpRem"/>
+                <End Type="ZGWEWM_CONF_SAIDA_SRV.Remessa" Multiplicity="*" Role="ToRole_to_transpRem"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_to_transpRem">
+                        <PropertyRef Name="Tknum"/>
+                    </Principal>
+                    <Dependent Role="ToRole_to_transpRem">
+                        <PropertyRef Name="Tknum"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZGWEWM_CONF_SAIDA_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="TransporteSet" EntityType="ZGWEWM_CONF_SAIDA_SRV.Transporte" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="RemessaSet" EntityType="ZGWEWM_CONF_SAIDA_SRV.Remessa" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ConferenciaHUSet" EntityType="ZGWEWM_CONF_SAIDA_SRV.ConferenciaHU" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="RetornoCollection" EntityType="ZGWEWM_CONF_SAIDA_SRV.Retorno" sap:content-version="1"/>
+                <AssociationSet Name="to_transpRemSet" Association="ZGWEWM_CONF_SAIDA_SRV.to_transpRem" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="TransporteSet" Role="FromRole_to_transpRem"/>
+                    <End EntitySet="RemessaSet" Role="ToRole_to_transpRem"/>
+                </AssociationSet>
+                <FunctionImport Name="ConcluirCarregamento" ReturnType="ZGWEWM_CONF_SAIDA_SRV.Retorno" EntitySet="RetornoCollection" m:HttpMethod="POST">
+                    <Parameter Name="Tknum" Type="Edm.String" Mode="In"/>
+                </FunctionImport>
+            </EntityContainer>
+            <atom:link rel="self" href="https://vhegns4dci.sap.elgin.com.br:44300/sap/opu/odata/sap/ZGWEWM_CONF_SAIDA_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://vhegns4dci.sap.elgin.com.br:44300/sap/opu/odata/sap/ZGWEWM_CONF_SAIDA_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

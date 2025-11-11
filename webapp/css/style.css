@@ -1,0 +1,563 @@
+/* Mobile-First Responsive Design for Physical Receipt System */
+
+/* Base styles - Mobile First */
+* {
+    box-sizing: border-box;
+}
+
+/* Touch-friendly base styles */
+.sapMBtn, .sapMInput, .sapMSelect, .sapMList .sapMLIB {
+    min-height: 44px; /* Apple's recommended minimum touch target */
+}
+
+/* Main Menu Styles */
+.mainMenuPage .sapMPageHeader {
+    background-color: #0070f2;
+    color: white;
+}
+
+.mainMenuContainer {
+    min-height: 70vh;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.mainMenuTitle {
+    text-align: center;
+    color: #0070f2;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+
+.buttonContainer {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.mainMenuButton {
+    min-height: 3.5rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease-in-out;
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.mainMenuButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.mainMenuButton:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.primaryButton {
+    background-color: #0070f2;
+    border-color: #0070f2;
+}
+
+.primaryButton:hover {
+    background-color: #005bb5;
+    border-color: #005bb5;
+}
+
+.secondaryButton {
+    background-color: #107dac;
+    border-color: #107dac;
+    color: white;
+}
+
+.secondaryButton:hover {
+    background-color: #0d6590;
+    border-color: #0d6590;
+}
+
+.tertiaryButton {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+}
+
+.tertiaryButton:hover {
+    background-color: #5a6268;
+    border-color: #5a6268;
+}
+
+/* Form and Input Enhancements */
+.mobileFormContainer {
+    padding: 1rem;
+    max-width: 100%;
+}
+
+.mobileFormContainer .sapMLabel {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: block;
+    color: #333;
+}
+
+.mobileFormContainer .sapMInput {
+    width: 100%;
+    min-height: 48px;
+    font-size: 16px; /* Prevents zoom on iOS */
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.mobileFormContainer .sapMInput input {
+    padding: 0.75rem 1rem;
+}
+
+/* Touch-friendly buttons */
+.mobileActionButton {
+    width: 100%;
+    min-height: 48px;
+    margin-bottom: 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.mobileActionButton:last-child {
+    margin-bottom: 0;
+}
+
+/* Loading and Progress Indicators */
+.loadingOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.loadingSpinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #0070f2;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+}
+
+.loadingText {
+    font-size: 1rem;
+    color: #333;
+    text-align: center;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Progress Bar */
+.progressContainer {
+    width: 100%;
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    margin: 1rem 0;
+    overflow: hidden;
+}
+
+.progressBar {
+    height: 8px;
+    background-color: #0070f2;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+/* Barcode Scanner Styles */
+.barcodeContainer {
+    position: relative;
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+.barcodeInput {
+    width: 100%;
+    min-height: 48px;
+    font-size: 16px;
+    padding-right: 60px;
+}
+
+.barcodeScanButton {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 50%;
+    background-color: #0070f2;
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.barcodeScanButton:hover {
+    background-color: #005bb5;
+}
+
+.barcodeScanButton:active {
+    background-color: #004494;
+}
+
+/* List Enhancements for Touch */
+.mobileList .sapMLIB {
+    min-height: 56px;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.mobileList .sapMLIBContent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.mobileList .sapMSLITitle {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.mobileList .sapMSLIDescription {
+    font-size: 0.875rem;
+    color: #666;
+    margin-top: 0.25rem;
+}
+
+/* Action Sheet for Mobile */
+.mobileActionSheet {
+    border-radius: 1rem 1rem 0 0;
+}
+
+.mobileActionSheet .sapMBtn {
+    width: 100%;
+    min-height: 56px;
+    text-align: left;
+    justify-content: flex-start;
+    padding: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Toast Messages */
+.mobileToast {
+    bottom: 2rem;
+    left: 1rem;
+    right: 1rem;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    font-size: 1rem;
+    text-align: center;
+}
+
+/* Accessibility Enhancements */
+.screenReaderOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Focus indicators */
+.sapMBtn:focus,
+.sapMInput:focus,
+.sapMSelect:focus {
+    outline: 2px solid #0070f2;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .mainMenuButton,
+    .mobileActionButton {
+        border-width: 2px;
+        font-weight: 600;
+    }
+    
+    .mainMenuTitle {
+        font-weight: 700;
+    }
+    
+    .sapMInput {
+        border-width: 2px;
+    }
+}
+
+/* Mobile-specific styles */
+@media (max-width: 768px) {
+    .mainMenuContainer {
+        padding: 1rem 0.5rem;
+        min-height: 60vh;
+    }
+    
+    .mainMenuTitle {
+        font-size: 1.3rem;
+        margin-bottom: 1.5rem;
+    }
+    
+    .mainMenuButton {
+        width: 100% !important;
+        max-width: 320px;
+        min-height: 4rem;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+    }
+    
+    .buttonContainer {
+        width: 100%;
+        padding: 0 1rem;
+    }
+}
+
+/* Tablet styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .mainMenuContainer {
+        padding: 1.5rem 1rem;
+    }
+    
+    .mainMenuButton {
+        width: 300px !important;
+        min-height: 3.75rem;
+    }
+}
+
+/* Touch-friendly enhancements */
+@media (pointer: coarse) {
+    .mainMenuButton {
+        min-height: 4rem;
+        padding: 0.75rem 1.5rem;
+    }
+    
+    .mainMenuButton .sapMBtnIcon {
+        font-size: 1.2rem;
+        margin-right: 0.75rem;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .mainMenuButton {
+        border-width: 2px;
+        font-weight: 600;
+    }
+    
+    .mainMenuTitle {
+        font-weight: 700;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .mainMenuButton {
+        transition: none;
+    }
+    
+    .mainMenuButton:hover {
+        transform: none;
+    }
+}
+* Button Standardization Styles */
+.buttonContainer {
+    padding: 1rem;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.buttonRow {
+    margin-bottom: 0.75rem;
+    width: 100%;
+    display: flex;
+    gap: 1rem;
+}
+
+.buttonRow:last-child {
+    margin-bottom: 0;
+}
+
+.standardButton {
+    height: 48px;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.standardButton:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.standardButton:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.standardButton .sapMBtnIcon {
+    font-size: 1rem;
+    margin-right: 0.5rem;
+}
+
+/* Responsive adjustments for button grid */
+@media (max-width: 480px) {
+    .buttonContainer {
+        padding: 0.75rem;
+        max-width: 100%;
+    }
+    
+    .buttonRow {
+        gap: 0.5rem;
+    }
+    
+    .standardButton {
+        width: 160px !important;
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .standardButton {
+        width: 140px !important;
+        font-size: 0.85rem;
+    }
+    
+    .standardButton .sapMBtnIcon {
+        font-size: 0.9rem;
+    }
+}
+
+/* Remessa List Merged View Styles */
+.remessaListScrollContainer {
+    max-height: 300px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.remessaListItem {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e0e0e0;
+    transition: background-color 0.2s ease;
+}
+
+.remessaListItem:hover {
+    background-color: #f5f5f5;
+}
+
+/* Status color indicators */
+.statusComplete {
+    color: #2D7D2D;
+}
+
+.statusInProgress {
+    color: #E9730C;
+}
+
+.statusNotStarted {
+    color: #CC1919;
+}
+
+/* Button wrapping for small screens */
+@media (max-width: 600px) {
+    .sapUiResponsiveMargin {
+        margin: 0.5rem !important;
+    }
+    
+    /* Make buttons stack vertically on small screens */
+    .sapMHBox[role="group"] {
+        flex-wrap: wrap;
+    }
+    
+    .sapMHBox[role="group"] .sapMBtn {
+        flex: 1 1 auto;
+        min-width: 100px;
+        max-width: 170px;
+        margin-bottom: 0.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Ensure buttons don't get cut off on very small screens */
+    .sapMHBox[role="group"] .sapMBtn {
+        min-width: 90px;
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+    
+    /* Reduce panel margins on small screens */
+    .sapUiResponsiveMargin {
+        margin: 0.25rem !important;
+    }
+    
+    .sapMediumMargin {
+        margin: 0.5rem !important;
+    }
+}
+
+/* HU Input field focus enhancement */
+#huInput {
+    font-size: 16px !important; /* Prevents zoom on iOS */
+}
+
+/* Scroll container responsiveness */
+@media (max-width: 768px) {
+    .remessaListScrollContainer {
+        max-height: 250px;
+    }
+}
+
+@media (min-width: 769px) {
+    .remessaListScrollContainer {
+        max-height: 400px;
+    }
+}

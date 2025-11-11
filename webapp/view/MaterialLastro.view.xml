@@ -1,0 +1,97 @@
+<mvc:View controllerName="zui5confsaida.controller.MaterialLastro"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form">
+    <Page id="materialLastroPage" title="{i18n>materialLastroTitle}" showNavButton="false" role="main">
+        <content>
+            <VBox class="sapUiMediumMargin" alignItems="Center" justifyContent="Center">
+                <!-- Material/Lastro Form Panel -->
+                <Panel headerText="{i18n>materialLastroHeader}" 
+                       class="sapUiResponsiveMargin" 
+                       width="auto"
+                       role="region">
+                    <content>
+                        <VBox class="sapUiMediumMargin">
+                            <!-- Material Field -->
+                            <VBox class="sapUiSmallMarginBottom">
+                                <Label text="{i18n>materialLabel}" 
+                                       labelFor="materialInput" 
+                                       required="true"
+                                       class="sapUiTinyMarginBottom"/>
+                                <Input id="materialInput" 
+                                       value="{materialLastro>/Material}" 
+                                       placeholder="{i18n>materialPlaceholder}"
+                                       change="onMaterialChange"
+                                       width="100%"
+                                       required="true"/>
+                            </VBox>
+
+                            <!-- Material SKU Field (Read-only) -->
+                            <VBox class="sapUiSmallMarginBottom">
+                                <Label text="{i18n>materialSKULabel}" 
+                                       labelFor="materialSKUInput"
+                                       class="sapUiTinyMarginBottom"/>
+                                <Input id="materialSKUInput" 
+                                       value="{materialLastro>/MaterialDescription}" 
+                                       placeholder="{i18n>materialSKUPlaceholder}"
+                                       editable="false"
+                                       width="100%"
+                                       enabled="false"/>
+                            </VBox>
+
+                            <!-- Lastro Field -->
+                            <VBox class="sapUiSmallMarginBottom">
+                                <Label text="{i18n>lastroLabel}" 
+                                       labelFor="lastroInput"
+                                       required="true"
+                                       class="sapUiTinyMarginBottom"/>
+                                <Input id="lastroInput" 
+                                       value="{materialLastro>/Lastro}" 
+                                       placeholder="{i18n>lastroPlaceholder}"
+                                       type="Number"
+                                       width="100%"
+                                       required="true"/>
+                            </VBox>
+
+                            <!-- Camadas Field -->
+                            <VBox class="sapUiSmallMarginBottom">
+                                <Label text="{i18n>camadasLabel}" 
+                                       labelFor="camadasInput"
+                                       required="true"
+                                       class="sapUiTinyMarginBottom"/>
+                                <Input id="camadasInput" 
+                                       value="{materialLastro>/Camadas}" 
+                                       placeholder="{i18n>camadasPlaceholder}"
+                                       type="Number"
+                                       width="100%"
+                                       required="true"/>
+                            </VBox>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- Action Buttons -->
+                <HBox justifyContent="Center" 
+                      class="sapUiMediumMarginTop" 
+                      width="100%"
+                      role="group">
+                    <Button id="voltarButton" 
+                            text="{i18n>voltar}" 
+                            press="onVoltarPress" 
+                            type="Default" 
+                            width="150px"
+                            icon="sap-icon://nav-back"
+                            class="sapUiTinyMarginEnd" />
+                    <Button id="concluirButton" 
+                            text="{i18n>concluir}" 
+                            press="onConcluirPress" 
+                            type="Emphasized" 
+                            width="150px"
+                            icon="sap-icon://complete" />
+                </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

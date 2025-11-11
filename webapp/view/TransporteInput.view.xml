@@ -1,0 +1,46 @@
+<mvc:View controllerName="zui5confsaida.controller.TransporteInput"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form" displayBlock="true">
+    <Page id="transporteInputPage" title="{i18n>transporteInputTitle}" showNavButton="false" class="sapUiResponsiveContentPadding" role="main" ariaLabelledBy="transporteInputTitle">
+
+
+        <VBox class="sapUiMediumMargin">
+            <!-- Header Section -->
+            <Panel class="sapUiResponsiveMargin" role="region" ariaLabelledBy="transporteInputHeader">
+
+                <VBox class="sapUiMediumMargin">
+                    <Title id="transporteInputHeader" text="{i18n>transporteInputHeader}" level="H2" class="sapUiMediumMarginBottom"/>
+
+                    <!-- Form Section -->
+                    <form:SimpleForm id="transporteForm" layout="ResponsiveGridLayout" editable="true" columnsXL="1" columnsL="1" columnsM="1" labelSpanXL="12" labelSpanL="12" labelSpanM="12" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0" emptySpanM="0" emptySpanS="0" class="sapUiResponsiveMargin" ariaLabelledBy="transporteInputHeader">
+
+
+                        <!-- Transporte Input -->
+                        <Label id="transporteLabel" text="{i18n>transporteLabel}" required="true"/>
+                        <Input id="transporteInput" value="{/currentTransporte/Tknum}" placeholder="{i18n>transportePlaceholder}" maxLength="10" class="sapUiMediumMarginBottom"/>
+
+                        <!-- Placa Input -->
+                        <Label id="placaLabel" text="{i18n>placaLabel}" required="true"/>
+                        <Input id="placaInput" value="{/currentTransporte/Placa}" placeholder="{i18n>placaPlaceholder}" maxLength="20" class="sapUiMediumMarginBottom"/>
+
+                    </form:SimpleForm>
+                </VBox>
+
+            </Panel>
+
+            <!-- Button Section -->
+            <HBox justifyContent="Center" class="sapUiMediumMarginTop" role="group" ariaLabel="{i18n>acoesGrupo}">
+                <Button id="carregarButton" 
+                        text="{i18n>carregarButton}" 
+                        type="Emphasized" 
+                        press="onCarregarPress" 
+                        width="170px" 
+                        icon="sap-icon://add" 
+                        tooltip="Carregar dados do transporte" />
+            </HBox>
+        </VBox>
+
+    </Page>
+</mvc:View>

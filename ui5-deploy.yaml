@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: zui5confsaida
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        ignoreCertError: true
+        target:
+          url: https://vhegns4dci.sap.elgin.com.br:44300
+          client: '110'
+        app:
+          name: zui5confsaida
+          package: ZFIORIAPPS
+          transport: S4DK952547
+        exclude:
+          - /test/

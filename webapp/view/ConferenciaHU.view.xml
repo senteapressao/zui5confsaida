@@ -1,0 +1,74 @@
+<mvc:View controllerName="zui5confsaida.controller.ConferenciaHU"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m">
+    <Page id="conferenciaHUPage" title="{i18n>conferenciaHUTitle}" showNavButton="true" navButtonPress="onVoltarPress" role="main" ariaLabelledBy="conferenciaHUTitle">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <!-- Display fields for Transporte, Remessa, and volume counters -->
+                <Panel headerText="{i18n>transporteInfo}" class="sapUiResponsiveMargin" role="region" ariaLabelledBy="transporteInfoHeader">
+                    <content>
+                        <VBox class="sapUiTinyMargin">
+                            <HBox justifyContent="SpaceBetween" class="sapUiTinyMarginBottom">
+                                <Label text="{i18n>transporte}:" />
+                                <Text text="{currentTransporte>/Tknum}" />
+                            </HBox>
+
+                            <HBox justifyContent="SpaceBetween" class="sapUiTinyMarginBottom">
+                                <Label text="{i18n>placa}:" />
+                                <Text text="{currentTransporte>/Placa}" />
+                            </HBox>
+
+                            <HBox justifyContent="SpaceBetween">
+                                <Label text="{i18n>remessa}:" />
+                                <Text text="{currentRemessa>/Vbeln}" />
+                            </HBox>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- Volume counters -->
+                <Panel headerText="{i18n>volumeInfo}" class="sapUiResponsiveMargin" role="region" ariaLabelledBy="volumeInfoHeader">
+                    <content>
+                        <HBox class="sapUiTinyMargin" justifyContent="SpaceBetween">
+                            <VBox>
+                                <Label text="{i18n>volumesCarregados}:" />
+                                <Text text="{conferencia>/volumesCarregados}" class="sapThemeHighlight-asColor"/>
+                            </VBox>
+                            <VBox>
+                                <Label text="{i18n>volumesEsperados}:" />
+                                <Text text="{conferencia>/volumesEsperados}"/>
+                            </VBox>
+                        </HBox>
+                    </content>
+                </Panel>
+
+                <!-- HU input field with scanner integration capability -->
+                <Panel headerText="{i18n>huInput}" class="sapUiResponsiveMargin" role="region" ariaLabelledBy="huInputHeader">
+                    <content>
+                        <VBox class="sapUiTinyMargin">
+                            <Label id="huCodeLabel" text="{i18n>huCode}:" class="sapUiTinyMarginBottom"/>
+                            <Input id="huInput" value="{/currentHU}" placeholder="{i18n>huPlaceholder}" submit="onHUSubmit" class="sapUiTinyMarginBottom" width="100%"/>
+                            <Button text="{i18n>confirmarHU}" 
+                                    press="onHUSubmit" 
+                                    type="Emphasized" 
+                                    width="170px" 
+                                    icon="sap-icon://accept" 
+                                    tooltip="Confirmar HU"/>
+                        </VBox>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+
+        <!-- Action buttons (Voltar) -->
+        <HBox justifyContent="Center" class="sapUiMediumMarginTop" role="group" ariaLabel="{i18n>acoesGrupo}">
+            <Button text="{i18n>voltar}" 
+                    press="onVoltarPress" 
+                    type="Emphasized" 
+                    width="170px" 
+                    icon="sap-icon://nav-back" 
+                    tooltip="Voltar para lista de remessas"/>
+        </HBox>
+
+    </Page>
+</mvc:View>

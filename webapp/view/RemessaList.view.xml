@@ -1,0 +1,118 @@
+<mvc:View controllerName="zui5confsaida.controller.RemessaList"
+    xmlns:mvc="sap.ui.core.mvc" displayBlock="true"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:layout="sap.ui.layout">
+    <Page id="remessaListPage" title="{i18n>conferenciaHUTitle}" showNavButton="true" navButtonPress="onVoltarPress" role="main" ariaLabelledBy="conferenciaHUTitle">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <!-- Transport Information Display -->
+                <Panel headerText="{i18n>transporteInfo}" class="sapUiResponsiveMargin" role="region" ariaLabelledBy="transporteInfoHeader">
+                    <content>
+                        <VBox class="sapUiTinyMargin">
+                            <HBox justifyContent="SpaceBetween" class="sapUiTinyMarginBottom">
+                                <Label text="{i18n>transporte}:" />
+                                <Text id="transporteText" text="{currentTransporte>/Tknum}" />
+                            </HBox>
+
+                            <HBox justifyContent="SpaceBetween">
+                                <Label text="{i18n>placa}:" />
+                                <Text id="placaText" text="{currentTransporte>/Placa}" />
+                            </HBox>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- Total Volume counters (sum of all remessas) -->
+                <Panel headerText="{i18n>volumeInfo}" class="sapUiResponsiveMargin" role="region" ariaLabelledBy="volumeInfoHeader">
+                    <content>
+                        <HBox class="sapUiTinyMargin" justifyContent="SpaceBetween">
+                            <VBox>
+                                <Label text="{i18n>volumesCarregados}:" />
+                                <Text id="totalVolumesCarregados" text="{conferencia>/totalVolumesCarregados}" class="sapThemeHighlight-asColor"/>
+                            </VBox>
+                            <VBox>
+                                <Label text="{i18n>volumesEsperados}:" />
+                                <Text id="totalVolumesEsperados" text="{conferencia>/totalVolumesEsperados}"/>
+                            </VBox>
+                        </HBox>
+                    </content>
+                </Panel>
+
+                <!-- HU input field with scanner integration capability -->
+                <Panel headerText="{i18n>huInput}" class="sapUiResponsiveMargin" role="region" ariaLabelledBy="huInputHeader">
+                    <content>
+                        <VBox class="sapUiTinyMargin">
+                            <Label id="huCodeLabel" text="{i18n>huCode}:" class="sapUiTinyMarginBottom"/>
+                            <Input id="huInput" value="{conferencia>/currentHU}" placeholder="{i18n>huPlaceholder}" submit="onHUSubmit" class="sapUiTinyMarginBottom" width="100%"/>
+                            <Button text="{i18n>confirmarHU}" 
+                                    press="onHUSubmit" 
+                                    type="Emphasized" 
+                                    width="170px" 
+                                    icon="sap-icon://accept" 
+                                    tooltip="Confirmar HU"/>
+                        </VBox>
+                    </content>
+                </Panel>
+
+                <!-- Action buttons -->
+                <HBox justifyContent="SpaceBetween" class="sapUiMediumMarginTop sapUiMediumMarginBottom" wrap="Wrap" role="group" ariaLabel="{i18n>acoesGrupo}">
+                    <Button id="voltarButton" 
+                            text="{i18n>voltar}" 
+                            press="onVoltarPress" 
+                            type="Emphasized" 
+                            width="auto" 
+                            icon="sap-icon://nav-back" 
+                            tooltip="Voltar para entrada de transporte"
+                            class="sapUiTinyMarginEnd sapUiTinyMarginBottom" />
+                    <Button id="ocorrenciaButton" 
+                            text="{i18n>ocorrencia}" 
+                            press="onOcorrenciaPress" 
+                            type="Emphasized" 
+                            width="auto" 
+                            icon="sap-icon://alert" 
+                            tooltip="Registrar ocorrência"
+                            visible="false"
+                            class="sapUiTinyMarginEnd sapUiTinyMarginBottom" />
+                    <Button id="concluirButton" 
+                            text="{i18n>concluir}" 
+                            press="onConcluirPress" 
+                            type="Emphasized" 
+                            width="auto" 
+                            icon="sap-icon://complete" 
+                            tooltip="Concluir conferência"
+                            class="sapUiTinyMarginBottom" />
+                </HBox>
+
+                <!-- Remessas List with scrollbar (below buttons) -->
+                <Panel headerText="{i18n>remessasTitle}" class="sapUiResponsiveMargin" role="region" ariaLabelledBy="remessasListHeader">
+                    <content>
+                        <ScrollContainer height="300px" vertical="true" horizontal="false">
+                            <List id="remessasList" 
+                                  items="{remessas>/}" 
+                                  mode="None" 
+                                  noDataText="{i18n>noRemessasFound}">
+                                <CustomListItem type="Inactive">
+                                    <HBox justifyContent="SpaceBetween" alignItems="Center" width="100%">
+                                        <VBox width="70%">
+                                            <HBox alignItems="Center">
+                                                <core:Icon src="sap-icon://product" size="1.5rem" color="{path: 'remessas>Status', formatter: '.formatStatusColor'}" class="sapUiTinyMarginEnd"/>
+                                                <Text text="{remessas>Vbeln}" class="sapUiSmallMarginEnd" />
+                                                <Text text="{remessas>StatusText}" class="sapUiTinyText" />
+                                            </HBox>
+                                            <Text text="Volumes: {remessas>QtdEsperada} esperados / {remessas>QtdLida} carregados ({remessas>CompletionPercentage}%)" class="sapUiTinyMarginTop" />
+                                        </VBox>
+                                        <VBox width="30%" alignItems="End">
+                                            <core:Icon src="{path: 'remessas>Status', formatter: '.formatStatusIcon'}" size="2rem" color="{path: 'remessas>Status', formatter: '.formatStatusColor'}"/>
+                                        </VBox>
+                                    </HBox>
+                                </CustomListItem>
+                            </List>
+                        </ScrollContainer>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+
+    </Page>
+</mvc:View>

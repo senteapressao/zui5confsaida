@@ -1,0 +1,161 @@
+{
+  "_version": "1.48.0",
+  "sap.app": {
+    "id": "zui5confsaida",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.17.1",
+      "toolsId": "98aaeb81-1898-41f5-a536-aba08032c830"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZGWEWM_CONF_SAIDA_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.108.44",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ui.layout": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "zui5confsaida.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "viewType": "XML",
+        "async": true,
+        "viewPath": "zui5confsaida.view",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "clearControlAggregation": false
+      },
+      "routes": [
+        {
+          "name": "transporteInput",
+          "pattern": "",
+          "target": [
+            "transporteInput"
+          ]
+        },
+        {
+          "name": "remessaList",
+          "pattern": "remessas/{transporte}/{placa}",
+          "target": [
+            "remessaList"
+          ]
+        },
+        {
+          "name": "conferenciaHU",
+          "pattern": "conferencia/{transporte}/{placa}/{remessa}",
+          "target": [
+            "conferenciaHU"
+          ]
+        },
+        {
+          "name": "materialLastro",
+          "pattern": "materialLastro/{transporte}/{placa}/{hu}/{vbeln}",
+          "target": [
+            "materialLastro"
+          ]
+        }
+      ],
+      "targets": {
+        "transporteInput": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "TransporteInput",
+          "viewName": "TransporteInput"
+        },
+        "remessaList": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "RemessaList",
+          "viewName": "RemessaList"
+        },
+        "conferenciaHU": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "ConferenciaHU",
+          "viewName": "ConferenciaHU"
+        },
+        "materialLastro": {
+          "viewType": "XML",
+          "transition": "slide",
+          "clearControlAggregation": false,
+          "viewId": "MaterialLastro",
+          "viewName": "MaterialLastro"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "zui5confsaida.view.App",
+      "type": "XML",
+      "async": true,
+      "id": "App"
+    }
+  }
+}

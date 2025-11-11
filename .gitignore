@@ -1,0 +1,25 @@
+# Node dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Logs and temporary files
+npm-debug.log*
+*.tmp
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.idea/
+.vscode/
+node_modules/
+dist/
+.scp/
+.env
+Makefile*.mta
+mta_archives
+mta-*
+resources
+archive.zip
+.*_mta_build_tmp
